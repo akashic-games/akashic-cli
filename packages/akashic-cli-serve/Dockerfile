@@ -1,4 +1,4 @@
-FROM node:26.12.1-slim@sha256:94816674c62774da0d099a947bf4613b9e1972a2733abd0d0cd80e795f8411d0 as build
+FROM node:26.14.0-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 as build
 
 WORKDIR /app
 
@@ -19,7 +19,7 @@ RUN npm i && npm run setup && npm run build
 COPY . .
 RUN npm prune --omit=dev
 
-FROM node:26.12.1-slim@sha256:94816674c62774da0d099a947bf4613b9e1972a2733abd0d0cd80e795f8411d0
+FROM node:26.14.0-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389
 
 ENV TZ Asia/Tokyo
 ENV LANG ja_JP.UTF-8
